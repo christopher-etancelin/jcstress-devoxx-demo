@@ -1,0 +1,56 @@
+# Livecoding Templates (IntelliJ + VSCode)
+
+Le principe: tu livecodes sur une branche active, et tu gardes les autres en backup.
+
+## Branches backup
+
+- `demo/10-hashmap-racy`
+- `demo/20-sync`
+- `demo/30-concurrent-hashmap`
+- `demo/40-jmm-threadsafe`
+- `demo/50-db-racy`
+- `demo/60-db-safe`
+
+## VSCode: vrais snippets
+
+Fichier: `.vscode/devoxx.code-snippets`
+
+Prefixes utiles:
+
+- `live-jmm-hashmap`
+- `live-jmm-sync`
+- `live-jmm-chm`
+- `live-jmm-merge`
+- `live-db-racy`
+- `live-db-safe`
+
+Usage:
+
+1. Ouvre `AppCounter` ou `AppDbCounter`.
+2. Tape le prefix (ex: `live-jmm-merge`).
+3. `Tab` pour injecter le template.
+
+## IntelliJ: Live Templates importables
+
+Fichier: `docs/intellij/DEVOXX_LiveTemplates.xml`
+
+Import:
+
+1. `Settings` -> `Editor` -> `Live Templates`
+2. `...` -> `Import Template Group...`
+3. Sélectionne `DEVOXX_LiveTemplates.xml`
+
+Templates fournis:
+
+- `liveJmmHashMap`
+- `liveJmmSyncVote`
+- `liveJmmChmRacy`
+- `liveJmmMergeSafe`
+- `liveDbRacyVote`
+- `liveDbSafeVote`
+
+## Mode de démo recommandé
+
+1. Tu codes en live sur une branche active.
+2. Si blocage: checkout immédiat de la branche backup suivante.
+3. Tu gardes les templates pour retaper rapidement les blocs critiques sans copier/coller manuel long.
