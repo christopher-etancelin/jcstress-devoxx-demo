@@ -21,7 +21,7 @@ java {
 }
 
 application {
-    mainClass.set("com.example.demo.DemoApplication")
+    mainClass.set("pizza.DemoApplication")
 }
 
 dependencies {

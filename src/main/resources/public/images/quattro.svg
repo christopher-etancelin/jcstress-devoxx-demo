@@ -1,8 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
-  <rect width="120" height="80" rx="12" fill="#fffdf6"/>
-  <circle cx="60" cy="40" r="28" fill="#f7e9d6" stroke="#c9a86b" stroke-width="3"/>
-  <rect x="45" y="30" width="8" height="6" fill="#f1c27d"/>
-  <rect x="67" y="30" width="8" height="6" fill="#d3b48a"/>
-  <circle cx="60" cy="50" r="4" fill="#f6f3d9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Croûte extérieure -->
+  <circle cx="50" cy="50" r="46" fill="#b8782a"/>
+  <!-- Croûte intérieure dorée -->
+  <circle cx="50" cy="50" r="41" fill="#e2a84a"/>
+  <!-- Base crème (pas de sauce rouge) -->
+  <circle cx="50" cy="50" r="35" fill="#f0e8c0"/>
+  <!-- 4 zones fromages (quarts de disque, r=35, centre 50,50) -->
+  <!-- Mozzarella – haut gauche -->
+  <path d="M 50,50 L 15,50 A 35,35 0 0,1 50,15 Z" fill="#f5f2e8"/>
+  <!-- Parmesan – haut droit -->
+  <path d="M 50,50 L 50,15 A 35,35 0 0,1 85,50 Z" fill="#f0d060"/>
+  <!-- Gorgonzola – bas droit -->
+  <path d="M 50,50 L 85,50 A 35,35 0 0,1 50,85 Z" fill="#e0dfc8"/>
+  <!-- Gruyère – bas gauche -->
+  <path d="M 50,50 L 50,85 A 35,35 0 0,1 15,50 Z" fill="#e8c870"/>
+  <!-- Croix de séparation -->
+  <line x1="50" y1="15" x2="50" y2="85" stroke="#c8a840" stroke-width="1.5" opacity="0.6"/>
+  <line x1="15" y1="50" x2="85" y2="50" stroke="#c8a840" stroke-width="1.5" opacity="0.6"/>
+  <!-- Bulles de fromage fondu -->
+  <circle cx="33" cy="33" r="5" fill="#f8f4e0" opacity="0.7"/>
+  <circle cx="67" cy="33" r="4" fill="#f5e060" opacity="0.6"/>
+  <circle cx="67" cy="67" r="5" fill="#d8d8c0" opacity="0.6"/>
+  <circle cx="33" cy="67" r="4" fill="#f0c840" opacity="0.6"/>
+  <!-- Petits trous de gorgonzola -->
+  <circle cx="70" cy="60" r="2.5" fill="#c8c8a8" opacity="0.8"/>
+  <circle cx="62" cy="72" r="2" fill="#c8c8a8" opacity="0.7"/>
+  <!-- Filaments de fromage fondu -->
+  <ellipse cx="50" cy="50" r="3" fill="#f8f4e0" opacity="0.8"/>
 </svg>
-

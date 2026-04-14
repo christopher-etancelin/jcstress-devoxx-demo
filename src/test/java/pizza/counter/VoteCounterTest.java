@@ -1,20 +1,18 @@
-package com.example.demo.counter;
+package pizza.counter;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.example.demo.counter.jmm.AppCounter;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class AppCounterTest {
+class VoteCounterTest {
 
-    private AppCounter counter;
+    private VoteCounter counter;
 
     @BeforeEach
     void setUp() {
-        counter = new AppCounter();
+        counter = new VoteCounter();
     }
 
     @Test
