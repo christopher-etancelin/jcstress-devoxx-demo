@@ -1,8 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
-  <rect width="120" height="80" rx="12" fill="#f3fff6"/>
-  <circle cx="60" cy="40" r="28" fill="#f1e6d5" stroke="#9da97f" stroke-width="3"/>
-  <ellipse cx="50" cy="36" rx="5" ry="3" fill="#7a5b3a"/>
-  <ellipse cx="70" cy="44" rx="5" ry="3" fill="#7a5b3a"/>
-  <ellipse cx="60" cy="30" rx="3" ry="2" fill="#7a5b3a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Croûte extérieure -->
+  <circle cx="50" cy="50" r="46" fill="#b8782a"/>
+  <!-- Croûte intérieure dorée -->
+  <circle cx="50" cy="50" r="41" fill="#e2a84a"/>
+  <!-- Sauce tomate -->
+  <circle cx="50" cy="50" r="35" fill="#c0392b"/>
+  <!-- Mozzarella -->
+  <ellipse cx="50" cy="37" rx="12" ry="8" fill="#f4f0e0" opacity="0.9"/>
+  <ellipse cx="36" cy="59" rx="11" ry="7" fill="#f4f0e0" opacity="0.9"/>
+  <ellipse cx="64" cy="59" rx="11" ry="7" fill="#f4f0e0" opacity="0.9"/>
+  <!-- Champignon 1 – haut centre -->
+  <ellipse cx="50" cy="35" rx="11" ry="7" fill="#c49852"/>
+  <ellipse cx="50" cy="37" rx="11" ry="3.5" fill="#a07840" opacity="0.5"/>
+  <rect x="46" y="40" width="8" height="8" rx="2" fill="#d4ac6a"/>
+  <ellipse cx="50" cy="40" rx="4" ry="1.5" fill="#b89050" opacity="0.6"/>
+  <!-- Champignon 2 – bas gauche -->
+  <ellipse cx="36" cy="57" rx="10" ry="6" fill="#c49852"/>
+  <ellipse cx="36" cy="59" rx="10" ry="3" fill="#a07840" opacity="0.5"/>
+  <rect x="33" y="62" width="7" height="7" rx="2" fill="#d4ac6a"/>
+  <ellipse cx="36" cy="62" rx="3.5" ry="1.5" fill="#b89050" opacity="0.6"/>
+  <!-- Champignon 3 – bas droit -->
+  <ellipse cx="64" cy="57" rx="10" ry="6" fill="#c49852"/>
+  <ellipse cx="64" cy="59" rx="10" ry="3" fill="#a07840" opacity="0.5"/>
+  <rect x="61" y="62" width="7" height="7" rx="2" fill="#d4ac6a"/>
+  <ellipse cx="64" cy="62" rx="3.5" ry="1.5" fill="#b89050" opacity="0.6"/>
 </svg>
-

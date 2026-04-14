@@ -1,4 +1,4 @@
-package com.example.demo.domain;
+package pizza.counter;
 
 import org.openjdk.jcstress.annotations.Actor;
 import org.openjdk.jcstress.annotations.Description;
@@ -8,17 +8,17 @@ import org.openjdk.jcstress.annotations.Outcome;
 import org.openjdk.jcstress.annotations.State;
 import org.openjdk.jcstress.infra.results.II_Result;
 
-import com.example.demo.counter.distributed.AppDbCounter;
+import pizza.counter.db.DbVoteCounter;
 
 @JCStressTest
-@Description("AppDbCounter DB behavior")
+@Description("DbVoteCounter behavior under concurrent load")
 @Outcome(id = "1, 2", expect = Expect.ACCEPTABLE, desc = "Correct ordering")
 @Outcome(id = "2, 1", expect = Expect.ACCEPTABLE, desc = "Correct ordering")
 @Outcome(expect = Expect.FORBIDDEN, desc = "Lost update")
 @State
-public class AppDbCounterStressTest {
+public class DbVoteCounterStressTest {
 
-    private final AppDbCounter counter = new AppDbCounter();
+    private final DbVoteCounter counter = new DbVoteCounter();
 
     @Actor
     public void actor1(II_Result r) {
@@ -29,6 +29,4 @@ public class AppDbCounterStressTest {
     public void actor2(II_Result r) {
         r.r2 = counter.vote("pizza1");
     }
-
-
 }

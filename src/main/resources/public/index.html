@@ -3,35 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Vote Pizza — Demo</title>
+  <title>Vote Pizza — JCStress Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <header class="hero">
-      <h1>Vote pour ta pizza préférée</h1>
-      <p class="lead">Choisis une pizza et vote ! Les votes sont récupérés depuis l'API backend.</p>
-      <p class="impl">Implémentation serveur : <strong id="implName">chargement...</strong></p>
-      <p class="total">Total des votes : <strong id="totalVotes">0</strong></p>
+  <div class="app">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-emoji">🍕</span>
+        <div>
+          <h1 class="brand-title">Vote Pizza</h1>
+          <p class="brand-sub">Race conditions · Devoxx Tools in Action</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="impl-switcher" id="implSwitcher">
+          <button class="impl-btn" data-impl="memory">memory</button>
+          <button class="impl-btn" data-impl="db">db</button>
+        </div>
+        <div class="total-block">
+          <span class="total-num" id="totalVotes">0</span>
+          <span class="total-lbl">votes</span>
+        </div>
+        <button class="reset-btn" id="reset" title="Réinitialiser les votes">↺ Reset</button>
+      </div>
     </header>
 
-    <section class="controls-row">
-      <div class="controls">
-        <button id="refresh">Rafraîchir</button>
-        <button id="reset" class="secondary">Réinitialiser (admin)</button>
+    <!-- Pizza cards -->
+    <section class="pizza-grid" id="items" aria-live="polite"></section>
+
+    <!-- Storm panel -->
+    <section class="storm-panel">
+      <div class="storm-head">
+        <span class="storm-emoji">⚡</span>
+        <div>
+          <h2 class="storm-title">Simulation de Surcharge Concurrente</h2>
+          <p class="storm-desc">Lance une rafale de votes en parallèle pour provoquer des conditions de course</p>
+        </div>
+      </div>
+
+      <div class="storm-controls">
+        <div class="ctrl-row">
+          <span class="ctrl-label">Requêtes</span>
+          <input type="range" id="stormCount" min="100" max="5000" step="100" value="1000">
+          <span class="ctrl-val" id="stormCountDisplay">1000</span>
+        </div>
+        <div class="ctrl-row">
+          <span class="ctrl-label">Threads</span>
+          <input type="range" id="stormConcurrency" min="2" max="100" step="2" value="50">
+          <span class="ctrl-val" id="stormConcurrencyDisplay">50</span>
+        </div>
+      </div>
+
+      <button class="launch-btn" id="stormBtn">
+        <span id="stormBtnText">⚡ Lancer la tempête de votes</span>
+      </button>
+
+      <div class="prog-wrap hidden" id="stormProgress">
+        <div class="prog-track"><div class="prog-fill" id="progressFill"></div></div>
+        <span class="prog-txt" id="progressText">Envoi en cours…</span>
+      </div>
+
+      <div class="storm-stats hidden" id="stormResults">
+        <div class="stat-card s-sent">
+          <p class="s-label">ENVOYÉS</p>
+          <p class="s-num" id="statSent">0</p>
+        </div>
+        <div class="stat-card s-counted">
+          <p class="s-label">COMPTÉS</p>
+          <p class="s-num" id="statCounted">0</p>
+        </div>
+        <div class="stat-card" id="statLostCard">
+          <p class="s-label" id="statLostLabel">PERDUS</p>
+          <p class="s-num" id="statLost">0</p>
+        </div>
       </div>
     </section>
 
-    <section id="items" class="items" aria-live="polite"></section>
+    <!-- History -->
+    <section class="history-panel hidden" id="historySection">
+      <p class="h-title">Historique des runs</p>
+      <ul class="h-list" id="historyList"></ul>
+    </section>
 
-    <footer class="footer-note">
-      <small>Les données sont en mémoire et non persistées.</small>
-    </footer>
-  </main>
+    <!-- JCStress Reports -->
+    <section class="jcstress-panel" id="jcstressSection">
+      <div class="jcstress-head">
+        <span class="jcstress-emoji">🔬</span>
+        <div class="jcstress-head-text">
+          <h2 class="jcstress-title">Rapports JCStress</h2>
+          <p class="jcstress-desc">Résultats des tests de concurrence formels (Java Concurrency Stress)</p>
+        </div>
+        <div class="jcs-live-bar">
+          <span class="jcs-live-dot" id="jcsLiveDot"></span>
+          <span class="jcs-last-updated" id="jcsLastUpdated"></span>
+          <button class="jcs-refresh-btn" id="jcsRefreshBtn" title="Rafraîchir">↺</button>
+        </div>
+      </div>
 
-  <!-- Simple toast area for feedback -->
-  <div id="toast" class="toast" aria-live="assertive" aria-atomic="true"></div>
+      <!-- Loading / empty -->
+      <div id="jcsLoading">
+        <p class="jcstress-empty">Chargement…</p>
+      </div>
 
+      <!-- Populated content -->
+      <div class="hidden" id="jcsContent">
+        <!-- Pass rate hero + env -->
+        <div class="jcs-summary">
+          <div class="jcs-rate-card" id="jcsRateCard">
+            <p class="jcs-rate-label">TAUX DE RÉUSSITE</p>
+            <p class="jcs-rate-num" id="jcsRateNum">—</p>
+            <p class="jcs-rate-detail" id="jcsRateDetail"></p>
+          </div>
+          <div class="jcs-info-col">
+            <div class="jcs-counts" id="jcsCounts"></div>
+            <p class="jcs-env-label">ENVIRONNEMENT</p>
+            <div class="jcs-env" id="jcsEnv"></div>
+          </div>
+        </div>
+
+        <!-- Test cards -->
+        <div class="jcs-tests" id="jcsTests"></div>
+      </div>
+    </section>
+
+  </div><!-- .app -->
+
+  <!-- Confirm modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal">
+      <p class="modal-title">Réinitialiser les votes ?</p>
+      <p class="modal-desc">Tous les compteurs seront remis à zéro.</p>
+      <div class="modal-actions">
+        <button class="modal-cancel" id="modalCancel">Annuler</button>
+        <button class="modal-confirm" id="modalConfirm">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
   <script src="app.js"></script>
 </body>
 </html>
